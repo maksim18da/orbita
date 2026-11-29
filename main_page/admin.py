@@ -8,6 +8,41 @@ class SubjectAdmin(admin.ModelAdmin):
     list_display = ('title',)
     search_fields = ('title',)
 
+@admin.register(Lesson)
+class LessonAdmin(admin.ModelAdmin):
+    list_display = ('student', 'subject', 'topic', 'teacher_name', 'link',
+                    'start_time', 'has_material')
+    autocomplete_fields = ('student', 'subject')
+    list_filter = ('subject',)
+    search_fields = ('topic', 'teacher_name', 'student__name', 'student__surname')
+    readonly_fields = ('material_file_preview',)
+
+    fieldsets = (
+        ('Занятие', {
+            'fields': ('student', 'subject', 'teacher_name', 'topic',
+                       'link', 'start_time')
+        }),
+        ('Материалы урока (для ученика)', {
+            'fields': ('material_file', 'material_file_preview', 'material_description'),
+            'description': 'Загрузите файл с конспектом/материалами — ученик увидит '
+                           'его в разделе «Материалы» личного кабинета.'
+        }),
+    )
+
+    def has_material(self, obj):
+        return bool(obj.material_file)
+    has_material.boolean = True
+    has_material.short_description = 'Материалы'
+
+    def material_file_preview(self, obj):
+        if obj.material_file:
+            return format_html(
+                '<a href="{}" target="_blank">📎 {}</a>',
+                obj.material_file.url,
+                obj.material_file_name or obj.material_file.name.split('/')[-1]
+            )
+        return 'Файл ещё не загружен'
+    material_file_preview.short_description = 'Текущий файл'
 
 @admin.register(Tariff)
 class TariffAdmin(admin.ModelAdmin):
@@ -101,12 +136,6 @@ class HomeworkAdmin(admin.ModelAdmin):
             obj.checked_at = timezone.now()
         super().save_model(request, obj, form, change)
 
-@admin.register(Lesson)
-class LessonAdmin(admin.ModelAdmin):
-    list_display = ('student', 'subject', 'topic', 'teacher_name', 'link', 'start_time')
-    autocomplete_fields = ('student', 'subject')
-    list_filter = ('subject',)
-    search_fields = ('topic', 'teacher_name', 'student__name', 'student__surname')
 
 class MessageInline(admin.TabularInline):
     model = Message

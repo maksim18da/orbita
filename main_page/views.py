@@ -371,6 +371,26 @@ def cabinet_view(request):
     else:
         progress_delta = 0
 
+    lessons_with_materials = Lesson.objects.filter(
+        student=user,
+        material_file__isnull=False
+    ).exclude(material_file='').select_related('subject').order_by('-start_time')
+
+    materials = []
+    for lesson in lessons_with_materials:
+        local_start = timezone.localtime(lesson.start_time)
+        materials.append({
+            'id': lesson.id,
+            'subject': lesson.subject.title,
+            'subject_initial': lesson.subject.title[0],
+            'topic': lesson.topic,
+            'teacher': lesson.teacher_name,
+            'date': local_start,
+            'date_formatted': f"{local_start.day} {months[local_start.month - 1]} {local_start.year}",
+            'file_url': lesson.material_file.url,
+            'file_name': lesson.material_file_name or lesson.material_file.name.split('/')[-1],
+            'description': lesson.material_description,
+        })
     context = {
         'user': user,
         'subjects': subjects,
@@ -395,6 +415,8 @@ def cabinet_view(request):
         'progress_delta': progress_delta,
         'current_month': months[today.month - 1],
         'today': today,
+        'materials': materials,
+        'materials_count': len(materials),
     }
 
     response = render(request, 'orbita/profile.html', context)

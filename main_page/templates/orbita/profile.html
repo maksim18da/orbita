@@ -342,6 +342,56 @@
                 </div>
             </section>
 
+            <section class="materials">
+                <div class="title-description">
+                    <span class="title-text">Материалы</span>
+                    <span class="description-text">
+                        Файлы с прошедших занятий — конспекты и вся информация, которую вы проходили
+                    </span>
+                </div>
+
+                <div class="materials-list">
+                    {% for m in materials %}
+                    <div class="material-card">
+                        <div class="material-head">
+                            <div class="initial"
+                                 style="background-color: var(--{{ m.subject|lower }}-color, #6E6E8F);">
+                                {{ m.subject_initial }}
+                            </div>
+                            <div class="material-info">
+                                <div class="material-name">
+                                    <span class="topic">{{ m.topic }}</span>
+                                    <div class="type"
+                                         style="background-color: var(--{{ m.subject|lower }}-color, #6E6E8F);">
+                                        {{ m.subject }}
+                                    </div>
+                                </div>
+                                <span class="teacher">{{ m.teacher }} · {{ m.date_formatted }}</span>
+                            </div>
+                        </div>
+
+                        {% if m.description %}
+                        <p class="material-description">{{ m.description }}</p>
+                        {% endif %}
+
+                        <div class="material-actions">
+                            <a class="look" href="{{ m.file_url }}" download="{{ m.file_name }}">
+                                Скачать материалы
+                            </a>
+                            <a class="material-open" href="{{ m.file_url }}" target="_blank">
+                                Открыть в новой вкладке
+                            </a>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <p class="no-data" style="margin: 20px 0px; color: #6E6E8F;">
+                        Материалов пока нет — они появятся после того, как преподаватель
+                        загрузит файлы к проведённым занятиям.
+                    </p>
+                    {% endfor %}
+                </div>
+            </section>
+
             <section class="home active">
                 <div class="title-description">
                     <span class="title-text">Привет, {{ user.name }} 👋</span>

@@ -14,6 +14,10 @@ def homework_teacher_path(instance, filename):
     ext = os.path.splitext(filename)[1].lower()
     return f"homework/teacher/{instance.student_id}/{uuid.uuid4().hex}{ext}"
 
+def lesson_material_path(instance, filename):
+    ext = os.path.splitext(filename)[1].lower()
+    return f"lessons/materials/{instance.student_id}/{uuid.uuid4().hex}{ext}"
+
 
 class Contact(models.Model):
     surname = models.CharField('Фамилия', max_length=20)
@@ -153,6 +157,26 @@ class Lesson(models.Model):
     topic = models.CharField('Тема задания', max_length=200)
     link = models.CharField('Ссылка на занятие', max_length=500)
     start_time = models.DateTimeField('Время начало занятия')
+
+    # === НОВОЕ ===
+    material_file = models.FileField(
+        'Материалы занятия', upload_to=lesson_material_path,
+        null=True, blank=True,
+        help_text='Файл со всей информацией, пройденной на уроке'
+    )
+    material_file_name = models.CharField(
+        'Имя файла материалов', max_length=255, blank=True
+    )
+    material_description = models.TextField(
+        'Описание материалов', blank=True,
+        help_text='Краткое описание того, что было на уроке'
+    )
+
+    def save(self, *args, **kwargs):
+        f = self.material_file
+        if f and not getattr(f, '_committed', True):
+            self.material_file_name = os.path.basename(f.name)[:255]
+        super().save(*args, **kwargs)
 
     class Meta:
         verbose_name = 'Занятие'
