@@ -7,6 +7,7 @@
     <title>Личный кабинет</title>
     <link rel="stylesheet" href="{% static 'css/profile.css' %}">
     <link rel="stylesheet" href="{% static 'css/orbita.css' %}">
+    <link rel="stylesheet" href="{% static 'tranier/index-Cwx-oQ0A.css' %}">
     <link rel="icon" href="{% static 'images/Planet.png' %}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,6 +42,11 @@
                         <div class="li-circle"></div>
                         <img src="{% static 'images/homework.svg' %}" alt="homework-icon" width="20px" height="20px">
                         Домашние<br>задания
+                    </li>
+                    <li id="tranier">
+                        <div class="li-circle"></div>
+                        <img src="{% static 'images/target.svg' %}" alt="quiz-icon" width="20px" height="20px">
+                        Тренажёр
                     </li>
                     <li id="materials-page">
                         <div class="li-circle"></div>
@@ -163,7 +169,7 @@
                         </div>
                         <div class="text-description">
                             <div class="homework-name">
-                                <span class="topic">{{ hw.topic }}</span>
+                                <span class="topic-name">{{ hw.topic }}</span>
                                 <div class="type" style="background-color: var(--{{ hw.subject.title|lower }}-color, #6E6E8F);">
                                     {{ hw.subject.title }}
                                 </div>
@@ -263,7 +269,7 @@
                                             </div>
                                             <div class="text-description">
                                                 <div class="lesson-name">
-                                                    <span class="topic">{{ lesson.topic }}</span>
+                                                    <span class="topic-name">{{ lesson.topic }}</span>
                                                     <div class="type"
                                                          style="background-color: var(--{{ lesson.subject|lower }}-color, #6E6E8F);">
                                                         {{ lesson.subject }}
@@ -360,7 +366,7 @@
                             </div>
                             <div class="material-info">
                                 <div class="material-name">
-                                    <span class="topic">{{ m.topic }}</span>
+                                    <span class="topic-name">{{ m.topic }}</span>
                                     <div class="type"
                                          style="background-color: var(--{{ m.subject|lower }}-color, #6E6E8F);">
                                         {{ m.subject }}
@@ -418,7 +424,7 @@
                                 </span>
                             </div>
                             <div class="next-lesson-about">
-                                <span class="topic">{{ next_lesson.subject }} — {{ next_lesson.topic }}</span>
+                                <span class="topic-name">{{ next_lesson.subject }} — {{ next_lesson.topic }}</span>
                                 <div class="info">
                                     <span>📅 {{ next_lesson.date_formatted }}</span>
                                     <span>💻 Онлайн</span>
@@ -564,9 +570,13 @@
                     </div>
                 </div>
             </section>
+            <section class="tranier">
+                <div id="tranier-root"></div>
+            </section>
         </main>
     </div>
     <script defer src="{% static 'js/profile.js' %}"></script>
     <script defer src="{% static 'js/main.js' %}"></script>
+    <script type="module" defer src="{% static 'tranier/index-DyUQGc0K.js' %}"></script>
 </body>
 </html>

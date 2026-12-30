@@ -179,10 +179,11 @@ body {
     gap: 22px;
     flex-wrap: wrap;
 }
-.profile, .progress, .homeworks, .schedule, .chat, .home, .materials{
+.profile, .progress, .homeworks, .schedule, .chat, .home, .materials, .tranier{
     display: none;
 }
-.profile.active, .progress.active, .homeworks.active, .schedule.active, .chat.active, .home.active , .materials.active{
+.profile.active, .progress.active, .homeworks.active, .schedule.active,
+.chat.active, .home.active , .materials.active, .tranier.active{
     margin-left: 40px;
     display: block;
     animation: swimming-out 0.2s ease-out;
@@ -414,7 +415,7 @@ dd{
 #informatics .initial{
     background-color: var(--green-color);
 }
-.topic{
+.topic-name{
     font-size: 16px;
     font-weight: 700;
     color: var(--dark-blue-color);
@@ -625,7 +626,7 @@ dd{
 .next-lesson-about{
     margin-top: 10px;
 }
-.next-lesson-about .topic{
+.next-lesson-about .topic-name{
     font-size: 26px;
     font-weight: 700;
     color: var(--white-color);
@@ -1028,7 +1029,7 @@ dd{
         flex-wrap: wrap;
         gap: 6px;
     }
-    .topic{
+    .topic-name{
         font-size: 14.5px;
     }
     .status-button{
@@ -1095,7 +1096,7 @@ dd{
         border-radius: 22px;
         flex: 1 1 100%;
     }
-    .next-lesson-about .topic{
+    .next-lesson-about .topic-name{
         font-size: 19px;
     }
     .next-lesson-about .info{
@@ -1506,5 +1507,29 @@ dd{
     }
     .material-actions .look{
         text-align: center;
+    }
+}
+
+/* Тренажёр: единый отступ и доступная ширина для всех внутренних блоков */
+.tranier.active {
+    display: block;
+    box-sizing: border-box;
+    min-width: 0;
+    margin-left: 40px;
+    margin-right: 40px;
+}
+
+@media (max-width: 768px) {
+    .tranier.active {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tranier.active {
+        margin-left: 0;
+        margin-right: 0;
+        padding: 0 14px;
     }
 }
